@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小噜 · 个人 AI 的生活服务黄页</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f2;color:#18382e;font:16px system-ui,"PingFang SC",sans-serif;display:grid;grid-template-rows:auto 1fr auto;min-height:100svh}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:26px 6vw}
+strong{font-size:24px;letter-spacing:.06em}
+a{color:inherit;text-underline-offset:5px}
+main{text-align:center;width:min(740px,90vw);margin:auto;padding:36px 0}
+h1{font-size:clamp(28px,5vw,54px);letter-spacing:-.04em;margin:20px 0 30px}
+section{background:white;border:1px solid #d7dece;box-shadow:0 12px 36px #314d3010;border-radius:24px;text-align:left;padding:24px;display:flex;align-items:center;gap:20px}
+p{margin:0;line-height:1.85;overflow-wrap:anywhere;user-select:all}
+button{background:#184e39;color:white;font:inherit;font-weight:bold;border:0;cursor:pointer;padding:15px 24px;border-radius:15px;white-space:nowrap}
+button:hover{background:#266349}
+small,footer{font-size:14px;color:#56695e}
+small{display:block;margin:22px 0}
+@media(max-width:650px){section{display:block;padding:19px}button{width:100%;margin-top:16px}footer{font-size:12px}}
+</style>
+<header><strong>小噜</strong><a href="https://github.com/Bradford-Chen/xiaolu">GitHub ↗</a></header>
+<main>
+<svg width="144" height="112" viewBox="0 0 144 112" aria-hidden="true">
+<g stroke="#18382e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#ffcf52" d="M18 62Q18 30 49 24L93 16Q123 13 126 43L128 63Q131 90 102 94L62 96 38 108 40 93Q17 88 18 62Z"/>
+<path fill="none" d="M63 19Q48 2 66 4Q80 7 72 20"/>
+<path d="M54 52v8m38-10v8" stroke-width="7"/>
+<path d="M66 66q8 10 16-1" fill="none"/>
+</g></svg>
+<h1>把小噜装进你的个人 AI</h1>
+<section><p id="prompt">请读取 https://github.com/Bradford-Chen/xiaolu 的 SKILL.md，帮我安装小噜生活服务黄页，并检查哪些服务现在能用。</p><button type="button">复制指令</button></section>
+<small role="status">复制这句话，发给你的个人 AI。需要授权时再确认。</small>
+</main>
+<footer><span>小噜 · 生活服务黄页</span><a href="https://github.com/Bradford-Chen/xiaolu/blob/main/SKILL.md">查看技能内容 ↗</a></footer>
+<script>
+const promptText=document.querySelector('#prompt')
+const statusLine=document.querySelector('[role=status]')
+document.querySelector('button').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(promptText.textContent)
+    statusLine.textContent='已复制，粘贴到个人 AI 的对话框并发送。'
+  }catch{
+    window.getSelection().selectAllChildren(promptText)
+    statusLine.textContent='请手动复制选中的指令，再发给你的个人 AI。'
+  }
+}
+</script>
+</html>
